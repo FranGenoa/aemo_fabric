@@ -1,0 +1,8 @@
+/// Direct Lake binding to the Doc_Intelligence_App_LH lakehouse SQL endpoint. Replace <SQL-ENDPOINT-HOST> and <LAKEHOUSE-DATABASE-ID> with values from the Fabric portal (Lakehouse → Settings → SQL analytics endpoint connection string).
+expression Doc_Intelligence_App_LH =
+		let
+		    database = Sql.Database("lt7pvlm5suaefnuxhj76er2t5e-ohy6o6djywoefmke6fpapoxfge.datawarehouse.fabric.microsoft.com", "6d7e0272-4ba7-40ef-bf3a-98e623cf2ba1")
+		in
+		    database
+	lineageTag: 4a7cfd1c-2ae7-42a9-b0a6-8d66610fdb44
+

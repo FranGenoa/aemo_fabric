@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "43dd33ed-2375-49c7-9275-0e346aac8b85",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "key_date_key",
+        "targetPropertyId": "5808138732210137507"
+      },
+      {
+        "sourceColumnName": "contract_key",
+        "targetPropertyId": "5808138704615315779"
+      },
+      {
+        "sourceColumnName": "date_type",
+        "targetPropertyId": "5808138683061706156"
+      },
+      {
+        "sourceColumnName": "date_value_key",
+        "targetPropertyId": "5808138664411134526"
+      },
+      {
+        "sourceColumnName": "days_until",
+        "targetPropertyId": "5808138636650045195"
+      },
+      {
+        "sourceColumnName": "alert_days_before",
+        "targetPropertyId": "5808138617594901868"
+      },
+      {
+        "sourceColumnName": "description",
+        "targetPropertyId": "5808138594478979353"
+      },
+      {
+        "sourceColumnName": "created_at",
+        "targetPropertyId": "5808138568855951988"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "fact_key_dates",
+      "sourceSchema": "gold"
+    }
+  }
+}

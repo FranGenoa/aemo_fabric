@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "ca46c909-fd18-44fe-805b-523cb2cfce49",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "obligation_key",
+        "targetPropertyId": "5808139214955216402"
+      },
+      {
+        "sourceColumnName": "contract_key",
+        "targetPropertyId": "5808139186187662026"
+      },
+      {
+        "sourceColumnName": "clause_key",
+        "targetPropertyId": "5808139165832091534"
+      },
+      {
+        "sourceColumnName": "party_key",
+        "targetPropertyId": "5808139142949271616"
+      },
+      {
+        "sourceColumnName": "obligation_type",
+        "targetPropertyId": "5808139118038584885"
+      },
+      {
+        "sourceColumnName": "status",
+        "targetPropertyId": "5808139096473619955"
+      },
+      {
+        "sourceColumnName": "frequency",
+        "targetPropertyId": "5808139076335906480"
+      },
+      {
+        "sourceColumnName": "due_date_key",
+        "targetPropertyId": "5808139048166083283"
+      },
+      {
+        "sourceColumnName": "days_to_due",
+        "targetPropertyId": "5808139030285210206"
+      },
+      {
+        "sourceColumnName": "is_overdue",
+        "targetPropertyId": "5808139005657490773"
+      },
+      {
+        "sourceColumnName": "created_date_key",
+        "targetPropertyId": "5808138986952516438"
+      },
+      {
+        "sourceColumnName": "created_at",
+        "targetPropertyId": "5808138959483475873"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "fact_obligations",
+      "sourceSchema": "gold"
+    }
+  }
+}

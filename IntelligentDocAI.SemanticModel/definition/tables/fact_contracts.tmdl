@@ -1,0 +1,167 @@
+/// Contract fact - one row per contract
+table fact_contracts
+	lineageTag: 3f606be1-6c79-4d4a-aced-ff163341557c
+
+	measure 'Contract Count' = COUNTROWS(fact_contracts)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 955ed2a0-d0b4-471f-9af0-1619967d0b76
+
+	measure 'Total Contract Value' = SUM(fact_contracts[total_value])
+		formatString: #,0.00
+		displayFolder: Value
+		lineageTag: b143dbd3-e64f-4c6e-82b2-0e694ebe88aa
+
+	measure 'Average Contract Value' = AVERAGE(fact_contracts[total_value])
+		formatString: #,0.00
+		displayFolder: Value
+		lineageTag: 82f437d1-6354-4657-9c7d-ce341b369c82
+
+	measure 'Average Overall Risk Score' = AVERAGE(fact_contracts[overall_risk_score])
+		formatString: 0.00
+		displayFolder: Risk
+		lineageTag: 00456234-7e54-4d21-ba0a-1aec0aed8b43
+
+	measure 'Critical Risk Items' = SUM(fact_contracts[critical_risk_count])
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: bb80bbb7-a2a9-40ed-b053-f82ac3aefd90
+
+	measure 'High Risk Items' = SUM(fact_contracts[high_risk_count])
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: 8d11afb9-418d-4053-8bb7-35d1181964f9
+
+	measure 'Open Risks' = SUM(fact_contracts[open_risk_count])
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: c2bbf8b5-17f6-41c2-8ba5-de60b15dba96
+
+	measure 'Total Obligations' = SUM(fact_contracts[obligation_count])
+		formatString: #,0
+		displayFolder: Obligations
+		lineageTag: 771e81a1-5dc4-42f9-800c-70b534cd8195
+
+	measure 'Overdue Obligations' = SUM(fact_contracts[overdue_obligation_count])
+		formatString: #,0
+		displayFolder: Obligations
+		lineageTag: 47de8260-8f0c-451f-8ee2-16d1c502154c
+
+	measure 'High+Critical Risks per Contract' = DIVIDE([Critical Risk Items] + [High Risk Items], [Contract Count])
+		formatString: 0.00
+		displayFolder: Risk
+		lineageTag: b9f69b4a-e251-43ae-9318-0aa175be1883
+
+	column contract_key
+		dataType: string
+		isNullable: false
+		lineageTag: d973471c-e2e3-4328-9082-cc97bb186834
+		sourceColumn: contract_key
+
+	column document_key
+		dataType: string
+		lineageTag: f8631019-0115-417c-87dc-896c19c3ad55
+		sourceColumn: document_key
+
+	column contract_type
+		dataType: string
+		lineageTag: 4dcfc4c5-1111-463a-a0db-e3c3457a926d
+		sourceColumn: contract_type
+
+	column risk_tier
+		dataType: string
+		lineageTag: 87c5e32f-e811-40e4-9ef7-978651eed9d5
+		sourceColumn: risk_tier
+
+	column effective_date_key
+		dataType: dateTime
+		lineageTag: 9ee8a947-fe8e-4ec5-9aab-b94908d164b9
+		sourceColumn: effective_date_key
+
+	column expiry_date_key
+		dataType: dateTime
+		lineageTag: 51f26c15-2b31-4bf8-950b-6a7a4e8c3450
+		sourceColumn: expiry_date_key
+
+	column total_value
+		dataType: decimal
+		lineageTag: a3ff7d41-37ec-4a73-ae49-c269a2067a50
+		sourceColumn: total_value
+
+	column currency
+		dataType: string
+		lineageTag: 5a7d6b8e-e2a9-4ef1-b426-8809b2ada889
+		sourceColumn: currency
+
+	column classification_confidence
+		dataType: double
+		lineageTag: 379f637f-585b-4f40-89e0-bfbe67c327d0
+		sourceColumn: classification_confidence
+
+	column overall_risk_score
+		dataType: double
+		lineageTag: aef2c087-a3d5-4c5e-bc2e-a5dfc0b1ec70
+		sourceColumn: overall_risk_score
+
+	column chunk_count
+		dataType: int64
+		lineageTag: 264c5697-89d3-46bc-8bf9-b937aa0eb619
+		sourceColumn: chunk_count
+
+	column risk_count
+		dataType: int64
+		lineageTag: 65201993-2530-42a8-9c14-ee4cd1a55537
+		sourceColumn: risk_count
+
+	column critical_risk_count
+		dataType: int64
+		lineageTag: 2f197d41-a639-48a7-97aa-afdc0dd08ff8
+		sourceColumn: critical_risk_count
+
+	column high_risk_count
+		dataType: int64
+		lineageTag: ea22a17c-f022-4e01-9b80-4de3a727eabf
+		sourceColumn: high_risk_count
+
+	column open_risk_count
+		dataType: int64
+		lineageTag: 5e4644bb-c9ec-4653-a428-5209c2473dec
+		sourceColumn: open_risk_count
+
+	column obligation_count
+		dataType: int64
+		lineageTag: 883c4896-3cbf-4cd0-9d5c-3af102e03c1c
+		sourceColumn: obligation_count
+
+	column overdue_obligation_count
+		dataType: int64
+		lineageTag: 372094fa-ad89-43c7-9bbf-f72697d90919
+		sourceColumn: overdue_obligation_count
+
+	column clause_count
+		dataType: int64
+		lineageTag: 8ade1459-183e-4310-855c-cf30bac340f0
+		sourceColumn: clause_count
+
+	column party_count
+		dataType: int64
+		lineageTag: 01f0100d-41d4-4503-9636-fa55c57a3276
+		sourceColumn: party_count
+
+	column analysed_at
+		dataType: dateTime
+		lineageTag: 99b82ca5-22b5-4390-903e-2d19e8ec2ff5
+		sourceColumn: analysed_at
+
+	column created_at
+		dataType: dateTime
+		lineageTag: 70631504-90a3-4b1d-ae03-17af29d3a43e
+		sourceColumn: created_at
+
+	partition fact_contracts = entity
+		mode: directLake
+		source
+			entityName: fact_contracts
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

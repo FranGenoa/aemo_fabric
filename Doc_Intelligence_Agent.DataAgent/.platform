@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataAgent",
+    "displayName": "Doc_Intelligence_Agent"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f2bc443-6cbc-badc-4761-2d14399cb779"
+  }
+}

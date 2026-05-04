@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Postgre Connect"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2671c3de-a7c8-9903-47b0-be1acfcc6262"
+  }
+}

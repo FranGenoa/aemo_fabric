@@ -1,0 +1,1148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "c6902e76-c28c-a87e-442f-6b791ff0390a",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "IntelligentDocAI",
+  "type": "semantic_model",
+  "userDescription": null,
+  "metadata": {
+    "csdl_relationships": "[{\"FromTable\":\"bridge_contract_party\",\"FromColumn\":\"contract_key\",\"ToTable\":\"dim_contract_attributes\",\"ToColumn\":\"contract_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"bridge_contract_party\",\"FromColumn\":\"party_key\",\"ToTable\":\"dim_party\",\"ToColumn\":\"party_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_contracts\",\"FromColumn\":\"document_key\",\"ToTable\":\"dim_document\",\"ToColumn\":\"document_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_contracts\",\"FromColumn\":\"contract_key\",\"ToTable\":\"dim_contract_attributes\",\"ToColumn\":\"contract_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_contracts\",\"FromColumn\":\"effective_date_key\",\"ToTable\":\"dim_date\",\"ToColumn\":\"date_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_contracts\",\"FromColumn\":\"expiry_date_key\",\"ToTable\":\"dim_date\",\"ToColumn\":\"date_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_risk_items\",\"FromColumn\":\"contract_key\",\"ToTable\":\"dim_contract_attributes\",\"ToColumn\":\"contract_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_risk_items\",\"FromColumn\":\"clause_key\",\"ToTable\":\"dim_clause\",\"ToColumn\":\"clause_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_risk_items\",\"FromColumn\":\"created_date_key\",\"ToTable\":\"dim_date\",\"ToColumn\":\"date_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_obligations\",\"FromColumn\":\"contract_key\",\"ToTable\":\"dim_contract_attributes\",\"ToColumn\":\"contract_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_obligations\",\"FromColumn\":\"clause_key\",\"ToTable\":\"dim_clause\",\"ToColumn\":\"clause_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_obligations\",\"FromColumn\":\"party_key\",\"ToTable\":\"dim_party\",\"ToColumn\":\"party_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_obligations\",\"FromColumn\":\"due_date_key\",\"ToTable\":\"dim_date\",\"ToColumn\":\"date_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_key_dates\",\"FromColumn\":\"contract_key\",\"ToTable\":\"dim_contract_attributes\",\"ToColumn\":\"contract_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_key_dates\",\"FromColumn\":\"date_value_key\",\"ToTable\":\"dim_date\",\"ToColumn\":\"date_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"}]"
+  },
+  "elements": [
+    {
+      "id": "748ce6da-60be-497a-827a-e9a1319283a6",
+      "is_selected": true,
+      "display_name": "bridge_contract_party",
+      "type": "semantic_model.table",
+      "description": "Bridge contracts<->parties with role",
+      "children": [
+        {
+          "id": "28669621-89aa-4b65-9ac3-2219475bf898",
+          "is_selected": true,
+          "display_name": "contract_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6bf35db4-c332-4487-8ac6-5f5b9105f241",
+          "is_selected": true,
+          "display_name": "party_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "75755800-41fa-4737-934d-a123280ef755",
+          "is_selected": true,
+          "display_name": "role",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "8206c964-4d53-4e76-9170-4d19fc4be396",
+      "is_selected": true,
+      "display_name": "dim_clause",
+      "type": "semantic_model.table",
+      "description": "Clause dimension",
+      "children": [
+        {
+          "id": "c261dfc4-32a6-447e-bcd9-43d16ffe0e9c",
+          "is_selected": true,
+          "display_name": "Clause Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "10056bfc-3f40-4c89-ba4a-9655b6500308",
+          "is_selected": true,
+          "display_name": "clause_category",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "aea66285-fe98-4684-9434-0ab4ad8cac02",
+          "is_selected": true,
+          "display_name": "clause_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bf528eb4-4162-4b68-b817-226af48d9c8b",
+          "is_selected": true,
+          "display_name": "clause_length_chars",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0c7c49f7-7e3d-4eb1-ac61-d289aefc7f78",
+          "is_selected": true,
+          "display_name": "clause_type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5b0ebc41-de0e-4b89-b3e0-049aa9ca911f",
+          "is_selected": true,
+          "display_name": "confidence",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dab4529c-6dfb-47f8-a0fd-a641d156ad41",
+          "is_selected": true,
+          "display_name": "contract_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b14d4b2e-2f71-4c4d-a16d-6a2e3edc1492",
+          "is_selected": true,
+          "display_name": "created_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b1d4966b-91be-4b70-81fd-8f495a205490",
+          "is_selected": true,
+          "display_name": "page_number",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "67ba8b44-c017-4602-bd5b-c1662d0ed25f",
+          "is_selected": true,
+          "display_name": "section_ref",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "4c4abb4c-e448-4b20-a55a-c11b50a521bb",
+      "is_selected": true,
+      "display_name": "dim_date",
+      "type": "semantic_model.table",
+      "description": "Calendar dimension",
+      "children": [
+        {
+          "id": "a4db356e-58bd-48b3-9889-c64301e3c07b",
+          "is_selected": true,
+          "display_name": "date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0b3abf49-859d-49fd-b3c9-4921a54cf546",
+          "is_selected": true,
+          "display_name": "day",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f6c8512c-648e-46b6-9541-a07de3704aad",
+          "is_selected": true,
+          "display_name": "day_name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "edb54ed5-536f-4219-85af-6bb845b8ad7f",
+          "is_selected": true,
+          "display_name": "day_of_week",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "cf5baa2b-b633-449e-93b9-46ec319b113d",
+          "is_selected": true,
+          "display_name": "is_weekend",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "122b688e-46d3-49e0-82da-df556aae007c",
+          "is_selected": true,
+          "display_name": "iso_week",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "97a2d943-f0c2-46fd-8d91-53ae8786af0c",
+          "is_selected": true,
+          "display_name": "month",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "03116a56-923c-472b-81e5-70379d381f3b",
+          "is_selected": true,
+          "display_name": "month_name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3d3f5191-9495-4326-91a6-ca1639d2abf4",
+          "is_selected": true,
+          "display_name": "quarter",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d4e457a0-833c-4835-8aa7-c7293882cba2",
+          "is_selected": true,
+          "display_name": "year",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "da1ed09a-e65e-4e1a-a916-ec3c15b54039",
+      "is_selected": true,
+      "display_name": "dim_document",
+      "type": "semantic_model.table",
+      "description": "Document dimension",
+      "children": [
+        {
+          "id": "f7474960-24fc-4eb3-9176-bbffaa7b6135",
+          "is_selected": true,
+          "display_name": "content_type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "995d4d3e-d1c0-40ac-856a-63706ea65525",
+          "is_selected": true,
+          "display_name": "Document Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "092452b3-2849-40ad-8617-dddf7bfd5cfe",
+          "is_selected": true,
+          "display_name": "document_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d2a92bc1-a966-431c-ae34-aadf4e5beb22",
+          "is_selected": true,
+          "display_name": "file_size_bytes",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "84c36a00-7896-4e0c-a77c-053ea8b219d3",
+          "is_selected": true,
+          "display_name": "filename",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c3236f41-dd86-4a97-baa2-7543f19e4c91",
+          "is_selected": true,
+          "display_name": "language",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1eab64eb-5280-4769-91db-f214fd447fc8",
+          "is_selected": true,
+          "display_name": "owner_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7388269d-7f87-4d62-832f-a6ac3ff598ae",
+          "is_selected": true,
+          "display_name": "page_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8dd1f54d-8401-4e3a-b991-c20ef13c335d",
+          "is_selected": true,
+          "display_name": "processed_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "be73752b-4c7f-4061-9f14-17928a7858c6",
+          "is_selected": true,
+          "display_name": "processed_date",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "772497e0-fb20-4d03-ac1a-cc5124b8b9c4",
+          "is_selected": true,
+          "display_name": "upload_status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c6132bd7-ba3f-477f-a09c-7173ca7135c1",
+          "is_selected": true,
+          "display_name": "uploaded_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "425bcdf3-0a87-4210-b0d3-3949850bab64",
+          "is_selected": true,
+          "display_name": "uploaded_date",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "d6c0e508-1766-44fd-ba7f-17cf2734130b",
+      "is_selected": true,
+      "display_name": "dim_party",
+      "type": "semantic_model.table",
+      "description": "Party dimension",
+      "children": [
+        {
+          "id": "4a916128-8966-482a-9afc-32488c460de7",
+          "is_selected": true,
+          "display_name": "abn_acn",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e3adcc68-5a80-461e-a285-4027a4d56e99",
+          "is_selected": true,
+          "display_name": "created_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f72e2487-f3bb-4161-a48f-5a2baba29e55",
+          "is_selected": true,
+          "display_name": "industry",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "45449e73-0853-4238-80a6-7e16b1cedd5b",
+          "is_selected": true,
+          "display_name": "jurisdiction",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "40ce522e-4c67-4b7e-b855-6be9b74580d4",
+          "is_selected": true,
+          "display_name": "name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "56f9a7b3-952a-4cc3-9546-687540aa5b26",
+          "is_selected": true,
+          "display_name": "Party Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "db42324b-32b4-4caa-9010-59ca27a37d4e",
+          "is_selected": true,
+          "display_name": "party_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8c686eeb-92ba-4472-bfd8-a4e4ecaaab3a",
+          "is_selected": true,
+          "display_name": "party_type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "3f606be1-6c79-4d4a-aced-ff163341557c",
+      "is_selected": true,
+      "display_name": "fact_contracts",
+      "type": "semantic_model.table",
+      "description": "Contract fact - one row per contract",
+      "children": [
+        {
+          "id": "99b82ca5-22b5-4390-903e-2d19e8ec2ff5",
+          "is_selected": true,
+          "display_name": "analysed_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "82f437d1-6354-4657-9c7d-ce341b369c82",
+          "is_selected": true,
+          "display_name": "Average Contract Value",
+          "type": "semantic_model.measure",
+          "data_type": "Decimal",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "00456234-7e54-4d21-ba0a-1aec0aed8b43",
+          "is_selected": true,
+          "display_name": "Average Overall Risk Score",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "264c5697-89d3-46bc-8bf9-b937aa0eb619",
+          "is_selected": true,
+          "display_name": "chunk_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "379f637f-585b-4f40-89e0-bfbe67c327d0",
+          "is_selected": true,
+          "display_name": "classification_confidence",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8ade1459-183e-4310-855c-cf30bac340f0",
+          "is_selected": true,
+          "display_name": "clause_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "955ed2a0-d0b4-471f-9af0-1619967d0b76",
+          "is_selected": true,
+          "display_name": "Contract Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d973471c-e2e3-4328-9082-cc97bb186834",
+          "is_selected": true,
+          "display_name": "contract_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4dcfc4c5-1111-463a-a0db-e3c3457a926d",
+          "is_selected": true,
+          "display_name": "contract_type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "70631504-90a3-4b1d-ae03-17af29d3a43e",
+          "is_selected": true,
+          "display_name": "created_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bb80bbb7-a2a9-40ed-b053-f82ac3aefd90",
+          "is_selected": true,
+          "display_name": "Critical Risk Items",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2f197d41-a639-48a7-97aa-afdc0dd08ff8",
+          "is_selected": true,
+          "display_name": "critical_risk_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5a7d6b8e-e2a9-4ef1-b426-8809b2ada889",
+          "is_selected": true,
+          "display_name": "currency",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f8631019-0115-417c-87dc-896c19c3ad55",
+          "is_selected": true,
+          "display_name": "document_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9ee8a947-fe8e-4ec5-9aab-b94908d164b9",
+          "is_selected": true,
+          "display_name": "effective_date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "51f26c15-2b31-4bf8-950b-6a7a4e8c3450",
+          "is_selected": true,
+          "display_name": "expiry_date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8d11afb9-418d-4053-8bb7-35d1181964f9",
+          "is_selected": true,
+          "display_name": "High Risk Items",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ea22a17c-f022-4e01-9b80-4de3a727eabf",
+          "is_selected": true,
+          "display_name": "high_risk_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b9f69b4a-e251-43ae-9318-0aa175be1883",
+          "is_selected": true,
+          "display_name": "High+Critical Risks per Contract",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "883c4896-3cbf-4cd0-9d5c-3af102e03c1c",
+          "is_selected": true,
+          "display_name": "obligation_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c2bbf8b5-17f6-41c2-8ba5-de60b15dba96",
+          "is_selected": true,
+          "display_name": "Open Risks",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5e4644bb-c9ec-4653-a428-5209c2473dec",
+          "is_selected": true,
+          "display_name": "open_risk_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "aef2c087-a3d5-4c5e-bc2e-a5dfc0b1ec70",
+          "is_selected": true,
+          "display_name": "overall_risk_score",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "47de8260-8f0c-451f-8ee2-16d1c502154c",
+          "is_selected": true,
+          "display_name": "Overdue Obligations",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "372094fa-ad89-43c7-9bbf-f72697d90919",
+          "is_selected": true,
+          "display_name": "overdue_obligation_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "01f0100d-41d4-4503-9636-fa55c57a3276",
+          "is_selected": true,
+          "display_name": "party_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "65201993-2530-42a8-9c14-ee4cd1a55537",
+          "is_selected": true,
+          "display_name": "risk_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "87c5e32f-e811-40e4-9ef7-978651eed9d5",
+          "is_selected": true,
+          "display_name": "risk_tier",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b143dbd3-e64f-4c6e-82b2-0e694ebe88aa",
+          "is_selected": true,
+          "display_name": "Total Contract Value",
+          "type": "semantic_model.measure",
+          "data_type": "Decimal",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "771e81a1-5dc4-42f9-800c-70b534cd8195",
+          "is_selected": true,
+          "display_name": "Total Obligations",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a3ff7d41-37ec-4a73-ae49-c269a2067a50",
+          "is_selected": true,
+          "display_name": "total_value",
+          "type": "semantic_model.column",
+          "data_type": "Decimal",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "c5311f08-2b2f-44ab-a60a-b899b0b7923d",
+      "is_selected": true,
+      "display_name": "fact_key_dates",
+      "type": "semantic_model.table",
+      "description": "Key dates fact - calendar events",
+      "children": [
+        {
+          "id": "88298fa2-7c8f-47d2-b3db-8a2a84fa69f4",
+          "is_selected": true,
+          "display_name": "alert_days_before",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bee4a3b8-6c7c-4d1c-af7c-5695e5910c10",
+          "is_selected": true,
+          "display_name": "contract_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c6591c32-1479-4823-bd7f-47a0a4ed072b",
+          "is_selected": true,
+          "display_name": "created_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "473abac1-ed67-43cf-b936-7d9ab0e83b0f",
+          "is_selected": true,
+          "display_name": "date_type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "95565f15-5bc4-4fec-b1c8-3bd4bed8c890",
+          "is_selected": true,
+          "display_name": "date_value_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4cff8ae1-bdd1-4e2a-8b84-3e4415ba4bdb",
+          "is_selected": true,
+          "display_name": "days_until",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b000b886-fba0-42c4-a236-49629cfebdc0",
+          "is_selected": true,
+          "display_name": "description",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b81ddd31-fb27-43bc-9c72-d37b811a47ef",
+          "is_selected": true,
+          "display_name": "Key Date Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "07e71c04-aae9-45a5-bc28-73b4e82ec092",
+          "is_selected": true,
+          "display_name": "Key Dates Next 90 Days",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b7bf61dd-4947-463a-80b3-e8dd465d761d",
+          "is_selected": true,
+          "display_name": "key_date_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "f764de0d-e971-4e77-afa4-ce20a0c6f909",
+      "is_selected": true,
+      "display_name": "fact_obligations",
+      "type": "semantic_model.table",
+      "description": "Obligation fact - one row per trackable commitment",
+      "children": [
+        {
+          "id": "2e87a4a6-b92d-4ea2-b15f-62ee7bbc74a7",
+          "is_selected": true,
+          "display_name": "clause_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "31ab3022-1c75-4fd6-a7fd-ae686aa472de",
+          "is_selected": true,
+          "display_name": "contract_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c40ad2b7-163a-4d5a-8e83-2bd9377d7eb0",
+          "is_selected": true,
+          "display_name": "created_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bdcee833-4db6-4eab-9477-1ebf3831cc83",
+          "is_selected": true,
+          "display_name": "created_date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "32efc181-9abb-497d-b19a-ba7e986fe3dc",
+          "is_selected": true,
+          "display_name": "days_to_due",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8d7e8fff-d753-4168-bdb1-80edd68d33a4",
+          "is_selected": true,
+          "display_name": "due_date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f917aa33-4633-42b0-92e3-8b5e4ac56bf9",
+          "is_selected": true,
+          "display_name": "frequency",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "97e60c82-e5e9-4367-b731-331598df3582",
+          "is_selected": true,
+          "display_name": "is_overdue",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "66d48381-22f8-441c-acab-c40e77cec4a6",
+          "is_selected": true,
+          "display_name": "Obligation Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ddd3d0f1-7563-4e68-be38-f5eae3d406a8",
+          "is_selected": true,
+          "display_name": "obligation_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8de0dba8-a50a-447b-811f-7fba0f1d9cf6",
+          "is_selected": true,
+          "display_name": "obligation_type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4e931777-b8ca-4954-8304-d5eb9af0a2ea",
+          "is_selected": true,
+          "display_name": "Obligations Due Next 30 Days",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6d462a21-6185-4dbe-af1a-e4f2c6f4481a",
+          "is_selected": true,
+          "display_name": "Overdue Obligation %",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "babb4155-ec4c-4cec-ac4d-942a318220b3",
+          "is_selected": true,
+          "display_name": "Overdue Obligation Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ee0a7966-3026-4b64-b730-d4a45dd1bf99",
+          "is_selected": true,
+          "display_name": "party_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c7cb7653-94d3-40ce-8a64-0dbd9c317a72",
+          "is_selected": true,
+          "display_name": "status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "81c49ea6-ec79-477f-a561-d15d9b16b0ac",
+      "is_selected": true,
+      "display_name": "fact_risk_items",
+      "type": "semantic_model.table",
+      "description": "Risk fact - one row per flagged risk item",
+      "children": [
+        {
+          "id": "e23bc382-e3ad-4ab5-9f09-1f17d7832ebc",
+          "is_selected": true,
+          "display_name": "Average Severity Score",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8da68283-158c-4f15-922c-42b3e3b1ce85",
+          "is_selected": true,
+          "display_name": "clause_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7b9e3da8-f7fb-425d-a766-b908a261a90d",
+          "is_selected": true,
+          "display_name": "contract_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6badd738-bd38-4d25-800f-5d7b7a979145",
+          "is_selected": true,
+          "display_name": "created_at",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e79b5a9f-b2f8-44ff-9e32-e94141f7abea",
+          "is_selected": true,
+          "display_name": "created_date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5b914b3e-9c40-46d0-8007-16f5633dd159",
+          "is_selected": true,
+          "display_name": "is_resolved",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2e405d4b-212a-4e46-9fab-1730270d0971",
+          "is_selected": true,
+          "display_name": "Open Risk Item Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7d27a8a1-b4b1-45d4-aff7-6df859b68f35",
+          "is_selected": true,
+          "display_name": "regulation_ref",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b931b1fb-5663-47bb-ab0c-670e6ac5415d",
+          "is_selected": true,
+          "display_name": "resolved_date_key",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e57c37c6-b8ac-4432-b007-b885f091b083",
+          "is_selected": true,
+          "display_name": "Risk Item Count",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3bbda25c-3d53-4771-90d5-3668b3171f72",
+          "is_selected": true,
+          "display_name": "Risk Resolution Rate",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "14d87d01-71bd-4103-a870-cd5ad5650357",
+          "is_selected": true,
+          "display_name": "risk_category",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e20fd64f-e8b5-4aa2-8800-a691207d2f37",
+          "is_selected": true,
+          "display_name": "risk_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1a8ebee6-f2b0-4f75-aa74-c752d1db165c",
+          "is_selected": true,
+          "display_name": "severity",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "630bfe9a-783c-49bb-8dcc-078cf433d7ea",
+          "is_selected": true,
+          "display_name": "severity_score",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "87d5c678-4f64-4a2b-aac9-90b83174c201",
+          "is_selected": true,
+          "display_name": "title",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

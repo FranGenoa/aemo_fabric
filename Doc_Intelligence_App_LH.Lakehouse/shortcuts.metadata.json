@@ -1,0 +1,14 @@
+[
+  {
+    "name": "documents",
+    "path": "/Files",
+    "target": {
+      "type": "AzureBlobStorage",
+      "azureBlobStorage": {
+        "connectionId": "34d15786-fc44-4d96-a46e-d74eb73494d0",
+        "location": "https://stf33ruqnoxniha.blob.core.windows.net",
+        "subpath": "/documents"
+      }
+    }
+  }
+]

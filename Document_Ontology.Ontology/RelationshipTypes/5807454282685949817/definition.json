@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/relationshipType/1.0.0/schema.json",
+  "namespace": "usertypes",
+  "id": "5807454282685949817",
+  "name": "bridge_contract_party_has_dim_party",
+  "namespaceType": "Imported",
+  "source": {
+    "entityTypeId": "221513367074795"
+  },
+  "target": {
+    "entityTypeId": "74774450578761"
+  }
+}

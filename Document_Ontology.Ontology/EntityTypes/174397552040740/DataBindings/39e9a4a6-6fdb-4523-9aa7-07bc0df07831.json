@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "39e9a4a6-6fdb-4523-9aa7-07bc0df07831",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "contract_key",
+        "targetPropertyId": "5808140667608710433"
+      },
+      {
+        "sourceColumnName": "document_key",
+        "targetPropertyId": "5808140650019315166"
+      },
+      {
+        "sourceColumnName": "contract_type",
+        "targetPropertyId": "5808140625917983061"
+      },
+      {
+        "sourceColumnName": "risk_tier",
+        "targetPropertyId": "5808140602840394126"
+      },
+      {
+        "sourceColumnName": "effective_date_key",
+        "targetPropertyId": "5808140580448479662"
+      },
+      {
+        "sourceColumnName": "expiry_date_key",
+        "targetPropertyId": "5808140559237458454"
+      },
+      {
+        "sourceColumnName": "total_value",
+        "targetPropertyId": "5808140530926397988"
+      },
+      {
+        "sourceColumnName": "currency",
+        "targetPropertyId": "5808140506514507940"
+      },
+      {
+        "sourceColumnName": "classification_confidence",
+        "targetPropertyId": "5808140481852330005"
+      },
+      {
+        "sourceColumnName": "overall_risk_score",
+        "targetPropertyId": "5808140459432449375"
+      },
+      {
+        "sourceColumnName": "chunk_count",
+        "targetPropertyId": "5808140437134380815"
+      },
+      {
+        "sourceColumnName": "risk_count",
+        "targetPropertyId": "5808140414358271151"
+      },
+      {
+        "sourceColumnName": "critical_risk_count",
+        "targetPropertyId": "5808140388788603654"
+      },
+      {
+        "sourceColumnName": "high_risk_count",
+        "targetPropertyId": "5808140368823132007"
+      },
+      {
+        "sourceColumnName": "open_risk_count",
+        "targetPropertyId": "5808140349429656686"
+      },
+      {
+        "sourceColumnName": "obligation_count",
+        "targetPropertyId": "5808140325190498016"
+      },
+      {
+        "sourceColumnName": "overdue_obligation_count",
+        "targetPropertyId": "5808140305451552329"
+      },
+      {
+        "sourceColumnName": "clause_count",
+        "targetPropertyId": "5808140278187252364"
+      },
+      {
+        "sourceColumnName": "party_count",
+        "targetPropertyId": "5808140255636625119"
+      },
+      {
+        "sourceColumnName": "analysed_at",
+        "targetPropertyId": "5808140236511623981"
+      },
+      {
+        "sourceColumnName": "created_at",
+        "targetPropertyId": "5808140213976458043"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "fact_contracts",
+      "sourceSchema": "gold"
+    }
+  }
+}

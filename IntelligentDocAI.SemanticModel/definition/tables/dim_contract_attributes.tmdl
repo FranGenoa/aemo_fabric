@@ -1,0 +1,103 @@
+/// Contract descriptive attributes
+table dim_contract_attributes
+	isHidden
+	lineageTag: 5d3c66ed-4f0b-4110-9778-0249764f5183
+
+	column contract_key
+		dataType: string
+		isHidden
+		isNullable: false
+		lineageTag: a602155a-45d0-49ce-8a5a-4d595f4dee9b
+		sourceColumn: contract_key
+
+		changedProperty = IsHidden
+
+	column contract_type
+		dataType: string
+		isHidden
+		lineageTag: 40398466-7bd3-4af9-8bba-944cb51abd03
+		sourceColumn: contract_type
+
+		changedProperty = IsHidden
+
+	column title
+		dataType: string
+		isHidden
+		lineageTag: e622d7d1-3f9f-450e-a72e-990e0f85fd50
+		sourceColumn: title
+
+		changedProperty = IsHidden
+
+	column governing_law
+		dataType: string
+		isHidden
+		lineageTag: e6800c40-a45a-4cdc-8d4c-6196a678cd0e
+		sourceColumn: governing_law
+
+		changedProperty = IsHidden
+
+	column governing_jurisdiction
+		dataType: string
+		isHidden
+		lineageTag: 68cb4c4e-2849-4629-bf49-5c88477d90e1
+		sourceColumn: governing_jurisdiction
+
+		changedProperty = IsHidden
+
+	column currency
+		dataType: string
+		isHidden
+		lineageTag: c30c13b7-ab81-499e-bb94-8776110933d0
+		sourceColumn: currency
+
+		changedProperty = IsHidden
+
+	column auto_renewal
+		dataType: boolean
+		isHidden
+		lineageTag: 43b2652e-6495-4f58-b25c-27419b332bfd
+		sourceColumn: auto_renewal
+
+		changedProperty = IsHidden
+
+	column renewal_notice_days
+		dataType: int64
+		isHidden
+		lineageTag: cf3e7d87-8f81-4d78-b104-fd88e60d2e25
+		sourceColumn: renewal_notice_days
+
+		changedProperty = IsHidden
+
+	column risk_tier
+		dataType: string
+		isHidden
+		lineageTag: 55e8d593-d3e7-4010-8f08-35e1ef519078
+		sourceColumn: risk_tier
+
+		changedProperty = IsHidden
+
+	column analysis_status
+		dataType: string
+		isHidden
+		lineageTag: 34152b1b-6eef-4670-93e3-1999284bb129
+		sourceColumn: analysis_status
+
+		changedProperty = IsHidden
+
+	column embedding_status
+		dataType: string
+		isHidden
+		lineageTag: 6c84834c-36a3-41c3-b8e0-eee8ea35165d
+		sourceColumn: embedding_status
+
+		changedProperty = IsHidden
+
+	partition dim_contract_attributes = entity
+		mode: directLake
+		source
+			entityName: dim_contract_attributes
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+
+	changedProperty = IsHidden
+

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "bb207e75-2142-42b0-9cdc-d55b8771b25e",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "party_key",
+        "targetPropertyId": "5808141583660233887"
+      },
+      {
+        "sourceColumnName": "name",
+        "targetPropertyId": "5808141564192518798"
+      },
+      {
+        "sourceColumnName": "party_type",
+        "targetPropertyId": "5808141539132983459"
+      },
+      {
+        "sourceColumnName": "jurisdiction",
+        "targetPropertyId": "5808141512619489791"
+      },
+      {
+        "sourceColumnName": "industry",
+        "targetPropertyId": "5808141490356299604"
+      },
+      {
+        "sourceColumnName": "abn_acn",
+        "targetPropertyId": "5808141468504216029"
+      },
+      {
+        "sourceColumnName": "created_at",
+        "targetPropertyId": "5808141441592007262"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "dim_party",
+      "sourceSchema": "gold"
+    }
+  }
+}

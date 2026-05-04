@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/relationshipType/1.0.0/schema.json",
+  "namespace": "usertypes",
+  "id": "5807612394650989456",
+  "name": "fact_risk_items_has_dim_clause",
+  "namespaceType": "Imported",
+  "source": {
+    "entityTypeId": "129902259389789"
+  },
+  "target": {
+    "entityTypeId": "29044937547472"
+  }
+}

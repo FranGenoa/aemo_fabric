@@ -1,0 +1,77 @@
+/// Document dimension
+table dim_document
+	lineageTag: da1ed09a-e65e-4e1a-a916-ec3c15b54039
+
+	measure 'Document Count' = DISTINCTCOUNT(dim_document[document_key])
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 995d4d3e-d1c0-40ac-856a-63706ea65525
+
+	column document_key
+		dataType: string
+		isNullable: false
+		lineageTag: 092452b3-2849-40ad-8617-dddf7bfd5cfe
+		sourceColumn: document_key
+
+	column filename
+		dataType: string
+		lineageTag: 84c36a00-7896-4e0c-a77c-053ea8b219d3
+		sourceColumn: filename
+
+	column content_type
+		dataType: string
+		lineageTag: f7474960-24fc-4eb3-9176-bbffaa7b6135
+		sourceColumn: content_type
+
+	column file_size_bytes
+		dataType: int64
+		lineageTag: d2a92bc1-a966-431c-ae34-aadf4e5beb22
+		sourceColumn: file_size_bytes
+
+	column page_count
+		dataType: int64
+		lineageTag: 7388269d-7f87-4d62-832f-a6ac3ff598ae
+		sourceColumn: page_count
+
+	column language
+		dataType: string
+		lineageTag: c3236f41-dd86-4a97-baa2-7543f19e4c91
+		sourceColumn: language
+
+	column upload_status
+		dataType: string
+		lineageTag: 772497e0-fb20-4d03-ac1a-cc5124b8b9c4
+		sourceColumn: upload_status
+
+	column owner_id
+		dataType: string
+		lineageTag: 1eab64eb-5280-4769-91db-f214fd447fc8
+		sourceColumn: owner_id
+
+	column uploaded_date
+		dataType: dateTime
+		lineageTag: 425bcdf3-0a87-4210-b0d3-3949850bab64
+		sourceColumn: uploaded_date
+
+	column processed_date
+		dataType: dateTime
+		lineageTag: be73752b-4c7f-4061-9f14-17928a7858c6
+		sourceColumn: processed_date
+
+	column uploaded_at
+		dataType: dateTime
+		lineageTag: c6132bd7-ba3f-477f-a09c-7173ca7135c1
+		sourceColumn: uploaded_at
+
+	column processed_at
+		dataType: dateTime
+		lineageTag: 8dd1f54d-8401-4e3a-b991-c20ef13c335d
+		sourceColumn: processed_at
+
+	partition dim_document = entity
+		mode: directLake
+		source
+			entityName: dim_document
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

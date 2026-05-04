@@ -1,0 +1,92 @@
+/// Risk fact - one row per flagged risk item
+table fact_risk_items
+	lineageTag: 81c49ea6-ec79-477f-a561-d15d9b16b0ac
+
+	measure 'Risk Item Count' = COUNTROWS(fact_risk_items)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: e57c37c6-b8ac-4432-b007-b885f091b083
+
+	measure 'Average Severity Score' = AVERAGE(fact_risk_items[severity_score])
+		formatString: 0.00
+		displayFolder: Risk
+		lineageTag: e23bc382-e3ad-4ab5-9f09-1f17d7832ebc
+
+	measure 'Open Risk Item Count' = CALCULATE(COUNTROWS(fact_risk_items), fact_risk_items[is_resolved] = FALSE())
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: 2e405d4b-212a-4e46-9fab-1730270d0971
+
+	measure 'Risk Resolution Rate' = DIVIDE(CALCULATE(COUNTROWS(fact_risk_items), fact_risk_items[is_resolved] = TRUE()), COUNTROWS(fact_risk_items))
+		formatString: 0.00%
+		displayFolder: Risk
+		lineageTag: 3bbda25c-3d53-4771-90d5-3668b3171f72
+
+	column risk_key
+		dataType: string
+		isNullable: false
+		lineageTag: e20fd64f-e8b5-4aa2-8800-a691207d2f37
+		sourceColumn: risk_key
+
+	column contract_key
+		dataType: string
+		lineageTag: 7b9e3da8-f7fb-425d-a766-b908a261a90d
+		sourceColumn: contract_key
+
+	column clause_key
+		dataType: string
+		lineageTag: 8da68283-158c-4f15-922c-42b3e3b1ce85
+		sourceColumn: clause_key
+
+	column risk_category
+		dataType: string
+		lineageTag: 14d87d01-71bd-4103-a870-cd5ad5650357
+		sourceColumn: risk_category
+
+	column severity
+		dataType: string
+		lineageTag: 1a8ebee6-f2b0-4f75-aa74-c752d1db165c
+		sourceColumn: severity
+
+	column severity_score
+		dataType: int64
+		lineageTag: 630bfe9a-783c-49bb-8dcc-078cf433d7ea
+		sourceColumn: severity_score
+
+	column title
+		dataType: string
+		lineageTag: 87d5c678-4f64-4a2b-aac9-90b83174c201
+		sourceColumn: title
+
+	column regulation_ref
+		dataType: string
+		lineageTag: 7d27a8a1-b4b1-45d4-aff7-6df859b68f35
+		sourceColumn: regulation_ref
+
+	column is_resolved
+		dataType: boolean
+		lineageTag: 5b914b3e-9c40-46d0-8007-16f5633dd159
+		sourceColumn: is_resolved
+
+	column resolved_date_key
+		dataType: dateTime
+		lineageTag: b931b1fb-5663-47bb-ab0c-670e6ac5415d
+		sourceColumn: resolved_date_key
+
+	column created_date_key
+		dataType: dateTime
+		lineageTag: e79b5a9f-b2f8-44ff-9e32-e94141f7abea
+		sourceColumn: created_date_key
+
+	column created_at
+		dataType: dateTime
+		lineageTag: 6badd738-bd38-4d25-800f-5d7b7a979145
+		sourceColumn: created_at
+
+	partition fact_risk_items = entity
+		mode: directLake
+		source
+			entityName: fact_risk_items
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

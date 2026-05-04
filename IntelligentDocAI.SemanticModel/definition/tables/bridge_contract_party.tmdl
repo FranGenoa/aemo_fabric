@@ -1,0 +1,26 @@
+/// Bridge contracts<->parties with role
+table bridge_contract_party
+	lineageTag: 748ce6da-60be-497a-827a-e9a1319283a6
+
+	column contract_key
+		dataType: string
+		lineageTag: 28669621-89aa-4b65-9ac3-2219475bf898
+		sourceColumn: contract_key
+
+	column party_key
+		dataType: string
+		lineageTag: 6bf35db4-c332-4487-8ac6-5f5b9105f241
+		sourceColumn: party_key
+
+	column role
+		dataType: string
+		lineageTag: 75755800-41fa-4737-934d-a123280ef755
+		sourceColumn: role
+
+	partition bridge_contract_party = entity
+		mode: directLake
+		source
+			entityName: bridge_contract_party
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

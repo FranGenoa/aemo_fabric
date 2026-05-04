@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "705ccd9b-a324-94dc-42e0-1b92e7a4a9d3",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "Document_Ontology",
+  "type": "ontology",
+  "userDescription": null,
+  "metadata": {},
+  "elements": [
+    {
+      "id": "dim_document",
+      "is_selected": true,
+      "display_name": "dim_document",
+      "type": "ontology.entity",
+      "description": "document_key,filename,content_type,file_size_bytes,page_count,language,upload_status,owner_id,uploaded_date,processed_date,uploaded_at,processed_at",
+      "children": []
+    },
+    {
+      "id": "dim_party",
+      "is_selected": true,
+      "display_name": "dim_party",
+      "type": "ontology.entity",
+      "description": "party_key,name,party_type,jurisdiction,industry,abn_acn,created_at",
+      "children": []
+    },
+    {
+      "id": "dim_clause",
+      "is_selected": true,
+      "display_name": "dim_clause",
+      "type": "ontology.entity",
+      "description": "clause_key,contract_id,clause_type,clause_category,section_ref,page_number,confidence,clause_length_chars,created_at",
+      "children": []
+    },
+    {
+      "id": "dim_date",
+      "is_selected": true,
+      "display_name": "dim_date",
+      "type": "ontology.entity",
+      "description": "date_key,year,quarter,month,month_name,day,day_of_week,day_name,iso_week,is_weekend",
+      "children": []
+    },
+    {
+      "id": "bridge_contract_party",
+      "is_selected": true,
+      "display_name": "bridge_contract_party",
+      "type": "ontology.entity",
+      "description": "contract_key,party_key,role",
+      "children": []
+    },
+    {
+      "id": "fact_contracts",
+      "is_selected": true,
+      "display_name": "fact_contracts",
+      "type": "ontology.entity",
+      "description": "contract_key,document_key,contract_type,risk_tier,effective_date_key,expiry_date_key,total_value,currency,classification_confidence,overall_risk_score,chunk_count,risk_count,critical_risk_count,high_risk_count,open_risk_count,obligation_count,overdue_obligation_count,clause_count,party_count,analysed_at,created_at",
+      "children": []
+    },
+    {
+      "id": "fact_risk_items",
+      "is_selected": true,
+      "display_name": "fact_risk_items",
+      "type": "ontology.entity",
+      "description": "risk_key,contract_key,clause_key,risk_category,severity,severity_score,title,regulation_ref,is_resolved,resolved_date_key,created_date_key,created_at",
+      "children": []
+    },
+    {
+      "id": "fact_obligations",
+      "is_selected": true,
+      "display_name": "fact_obligations",
+      "type": "ontology.entity",
+      "description": "obligation_key,contract_key,clause_key,party_key,obligation_type,status,frequency,due_date_key,days_to_due,is_overdue,created_date_key,created_at",
+      "children": []
+    },
+    {
+      "id": "fact_key_dates",
+      "is_selected": true,
+      "display_name": "fact_key_dates",
+      "type": "ontology.entity",
+      "description": "key_date_key,contract_key,date_type,date_value_key,days_until,alert_days_before,description,created_at",
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+/// Key dates fact - calendar events
+table fact_key_dates
+	lineageTag: c5311f08-2b2f-44ab-a60a-b899b0b7923d
+
+	measure 'Key Date Count' = COUNTROWS(fact_key_dates)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: b81ddd31-fb27-43bc-9c72-d37b811a47ef
+
+	measure 'Key Dates Next 90 Days' = CALCULATE(COUNTROWS(fact_key_dates), fact_key_dates[days_until] >= 0 && fact_key_dates[days_until] <= 90)
+		formatString: #,0
+		displayFolder: Key Dates
+		lineageTag: 07e71c04-aae9-45a5-bc28-73b4e82ec092
+
+	column key_date_key
+		dataType: string
+		isNullable: false
+		lineageTag: b7bf61dd-4947-463a-80b3-e8dd465d761d
+		sourceColumn: key_date_key
+
+	column contract_key
+		dataType: string
+		lineageTag: bee4a3b8-6c7c-4d1c-af7c-5695e5910c10
+		sourceColumn: contract_key
+
+	column date_type
+		dataType: string
+		lineageTag: 473abac1-ed67-43cf-b936-7d9ab0e83b0f
+		sourceColumn: date_type
+
+	column date_value_key
+		dataType: dateTime
+		lineageTag: 95565f15-5bc4-4fec-b1c8-3bd4bed8c890
+		sourceColumn: date_value_key
+
+	column days_until
+		dataType: int64
+		lineageTag: 4cff8ae1-bdd1-4e2a-8b84-3e4415ba4bdb
+		sourceColumn: days_until
+
+	column alert_days_before
+		dataType: int64
+		lineageTag: 88298fa2-7c8f-47d2-b3db-8a2a84fa69f4
+		sourceColumn: alert_days_before
+
+	column description
+		dataType: string
+		lineageTag: b000b886-fba0-42c4-a236-49629cfebdc0
+		sourceColumn: description
+
+	column created_at
+		dataType: dateTime
+		lineageTag: c6591c32-1479-4823-bd7f-47a0a4ed072b
+		sourceColumn: created_at
+
+	partition fact_key_dates = entity
+		mode: directLake
+		source
+			entityName: fact_key_dates
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

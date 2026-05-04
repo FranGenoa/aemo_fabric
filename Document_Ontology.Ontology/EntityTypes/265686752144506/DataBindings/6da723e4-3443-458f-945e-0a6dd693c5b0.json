@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "6da723e4-3443-458f-945e-0a6dd693c5b0",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "date_key",
+        "targetPropertyId": "5808141063432651202"
+      },
+      {
+        "sourceColumnName": "year",
+        "targetPropertyId": "5808141044527528938"
+      },
+      {
+        "sourceColumnName": "quarter",
+        "targetPropertyId": "5808141017043071305"
+      },
+      {
+        "sourceColumnName": "month",
+        "targetPropertyId": "5808140997634152623"
+      },
+      {
+        "sourceColumnName": "month_name",
+        "targetPropertyId": "5808140975571774293"
+      },
+      {
+        "sourceColumnName": "day",
+        "targetPropertyId": "5808140953399740418"
+      },
+      {
+        "sourceColumnName": "day_of_week",
+        "targetPropertyId": "5808140927402204755"
+      },
+      {
+        "sourceColumnName": "day_name",
+        "targetPropertyId": "5808140905832832097"
+      },
+      {
+        "sourceColumnName": "iso_week",
+        "targetPropertyId": "5808140884698734171"
+      },
+      {
+        "sourceColumnName": "is_weekend",
+        "targetPropertyId": "5808140863198653751"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "dim_date",
+      "sourceSchema": "gold"
+    }
+  }
+}

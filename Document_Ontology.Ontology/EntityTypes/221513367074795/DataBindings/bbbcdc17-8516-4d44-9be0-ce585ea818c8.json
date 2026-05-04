@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "bbbcdc17-8516-4d44-9be0-ce585ea818c8",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "contract_key",
+        "targetPropertyId": "5808140770662464477"
+      },
+      {
+        "sourceColumnName": "party_key",
+        "targetPropertyId": "5808140750460955452"
+      },
+      {
+        "sourceColumnName": "role",
+        "targetPropertyId": "5808140730177468648"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "bridge_contract_party",
+      "sourceSchema": "gold"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c0f76a211b072e49",
+  "displayName": "Obligations",
+  "width": 1280,
+  "height": 720,
+  "displayOption": "FitToPage"
+}

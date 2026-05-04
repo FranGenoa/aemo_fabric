@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "376e4129-ac7a-4d04-8e39-8f2787a58cea",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "document_key",
+        "targetPropertyId": "5808142195934250062"
+      },
+      {
+        "sourceColumnName": "filename",
+        "targetPropertyId": "5808142136919394638"
+      },
+      {
+        "sourceColumnName": "content_type",
+        "targetPropertyId": "5808142107580508630"
+      },
+      {
+        "sourceColumnName": "file_size_bytes",
+        "targetPropertyId": "5808142081933891106"
+      },
+      {
+        "sourceColumnName": "page_count",
+        "targetPropertyId": "5808142061637018054"
+      },
+      {
+        "sourceColumnName": "language",
+        "targetPropertyId": "5808142037350504568"
+      },
+      {
+        "sourceColumnName": "upload_status",
+        "targetPropertyId": "5808142012638516283"
+      },
+      {
+        "sourceColumnName": "owner_id",
+        "targetPropertyId": "5808141987246359601"
+      },
+      {
+        "sourceColumnName": "uploaded_date",
+        "targetPropertyId": "5808141964655780937"
+      },
+      {
+        "sourceColumnName": "processed_date",
+        "targetPropertyId": "5808141940807788118"
+      },
+      {
+        "sourceColumnName": "uploaded_at",
+        "targetPropertyId": "5808141921148254489"
+      },
+      {
+        "sourceColumnName": "processed_at",
+        "targetPropertyId": "5808141899269788256"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "dim_document",
+      "sourceSchema": "gold"
+    }
+  }
+}

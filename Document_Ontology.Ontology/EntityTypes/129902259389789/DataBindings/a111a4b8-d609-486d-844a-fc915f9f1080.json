@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "a111a4b8-d609-486d-844a-fc915f9f1080",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "risk_key",
+        "targetPropertyId": "5808139693553972789"
+      },
+      {
+        "sourceColumnName": "contract_key",
+        "targetPropertyId": "5808139673680945408"
+      },
+      {
+        "sourceColumnName": "clause_key",
+        "targetPropertyId": "5808139646152950895"
+      },
+      {
+        "sourceColumnName": "risk_category",
+        "targetPropertyId": "5808139626374698880"
+      },
+      {
+        "sourceColumnName": "severity",
+        "targetPropertyId": "5808139599969573124"
+      },
+      {
+        "sourceColumnName": "severity_score",
+        "targetPropertyId": "5808139578006483832"
+      },
+      {
+        "sourceColumnName": "title",
+        "targetPropertyId": "5808139555442665113"
+      },
+      {
+        "sourceColumnName": "regulation_ref",
+        "targetPropertyId": "5808139529526328331"
+      },
+      {
+        "sourceColumnName": "is_resolved",
+        "targetPropertyId": "5808139509557882340"
+      },
+      {
+        "sourceColumnName": "resolved_date_key",
+        "targetPropertyId": "5808139486542311758"
+      },
+      {
+        "sourceColumnName": "created_date_key",
+        "targetPropertyId": "5808139468062171784"
+      },
+      {
+        "sourceColumnName": "created_at",
+        "targetPropertyId": "5808139441152991723"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "fact_risk_items",
+      "sourceSchema": "gold"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+relationship fc_to_doc
+	fromColumn: fact_contracts.document_key
+	toColumn: dim_document.document_key
+
+relationship fc_to_contract_attr
+	fromColumn: fact_contracts.contract_key
+	toColumn: dim_contract_attributes.contract_key
+
+relationship fc_effective_date
+	fromColumn: fact_contracts.effective_date_key
+	toColumn: dim_date.date_key
+
+relationship fc_expiry_date
+	isActive: false
+	fromColumn: fact_contracts.expiry_date_key
+	toColumn: dim_date.date_key
+
+relationship fr_to_contract_attr
+	fromColumn: fact_risk_items.contract_key
+	toColumn: dim_contract_attributes.contract_key
+
+relationship fr_to_clause
+	fromColumn: fact_risk_items.clause_key
+	toColumn: dim_clause.clause_key
+
+relationship fr_created_date
+	fromColumn: fact_risk_items.created_date_key
+	toColumn: dim_date.date_key
+
+relationship fo_to_contract_attr
+	fromColumn: fact_obligations.contract_key
+	toColumn: dim_contract_attributes.contract_key
+
+relationship fo_to_clause
+	fromColumn: fact_obligations.clause_key
+	toColumn: dim_clause.clause_key
+
+relationship fo_to_party
+	fromColumn: fact_obligations.party_key
+	toColumn: dim_party.party_key
+
+relationship fo_due_date
+	fromColumn: fact_obligations.due_date_key
+	toColumn: dim_date.date_key
+
+relationship fk_to_contract_attr
+	fromColumn: fact_key_dates.contract_key
+	toColumn: dim_contract_attributes.contract_key
+
+relationship fk_date_value
+	fromColumn: fact_key_dates.date_value_key
+	toColumn: dim_date.date_key
+
+relationship bcp_to_contract_attr
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_contract_party.contract_key
+	toColumn: dim_contract_attributes.contract_key
+
+relationship bcp_to_party
+	fromColumn: bridge_contract_party.party_key
+	toColumn: dim_party.party_key
+

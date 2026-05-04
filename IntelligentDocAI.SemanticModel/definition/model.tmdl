@@ -1,0 +1,21 @@
+model IntelligentDocAI
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","WebModelingEdit"]
+
+ref table dim_document
+ref table dim_party
+ref table dim_clause
+ref table dim_contract_attributes
+ref table dim_date
+ref table bridge_contract_party
+ref table fact_contracts
+ref table fact_risk_items
+ref table fact_obligations
+ref table fact_key_dates
+

@@ -1,0 +1,92 @@
+/// Obligation fact - one row per trackable commitment
+table fact_obligations
+	lineageTag: f764de0d-e971-4e77-afa4-ce20a0c6f909
+
+	measure 'Obligation Count' = COUNTROWS(fact_obligations)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 66d48381-22f8-441c-acab-c40e77cec4a6
+
+	measure 'Overdue Obligation Count' = CALCULATE(COUNTROWS(fact_obligations), fact_obligations[is_overdue] = TRUE())
+		formatString: #,0
+		displayFolder: Obligations
+		lineageTag: babb4155-ec4c-4cec-ac4d-942a318220b3
+
+	measure 'Overdue Obligation %' = DIVIDE([Overdue Obligation Count], [Obligation Count])
+		formatString: 0.00%
+		displayFolder: Obligations
+		lineageTag: 6d462a21-6185-4dbe-af1a-e4f2c6f4481a
+
+	measure 'Obligations Due Next 30 Days' = CALCULATE(COUNTROWS(fact_obligations), fact_obligations[days_to_due] >= 0 && fact_obligations[days_to_due] <= 30, fact_obligations[is_overdue] = FALSE())
+		formatString: #,0
+		displayFolder: Obligations
+		lineageTag: 4e931777-b8ca-4954-8304-d5eb9af0a2ea
+
+	column obligation_key
+		dataType: string
+		isNullable: false
+		lineageTag: ddd3d0f1-7563-4e68-be38-f5eae3d406a8
+		sourceColumn: obligation_key
+
+	column contract_key
+		dataType: string
+		lineageTag: 31ab3022-1c75-4fd6-a7fd-ae686aa472de
+		sourceColumn: contract_key
+
+	column clause_key
+		dataType: string
+		lineageTag: 2e87a4a6-b92d-4ea2-b15f-62ee7bbc74a7
+		sourceColumn: clause_key
+
+	column party_key
+		dataType: string
+		lineageTag: ee0a7966-3026-4b64-b730-d4a45dd1bf99
+		sourceColumn: party_key
+
+	column obligation_type
+		dataType: string
+		lineageTag: 8de0dba8-a50a-447b-811f-7fba0f1d9cf6
+		sourceColumn: obligation_type
+
+	column status
+		dataType: string
+		lineageTag: c7cb7653-94d3-40ce-8a64-0dbd9c317a72
+		sourceColumn: status
+
+	column frequency
+		dataType: string
+		lineageTag: f917aa33-4633-42b0-92e3-8b5e4ac56bf9
+		sourceColumn: frequency
+
+	column due_date_key
+		dataType: dateTime
+		lineageTag: 8d7e8fff-d753-4168-bdb1-80edd68d33a4
+		sourceColumn: due_date_key
+
+	column days_to_due
+		dataType: int64
+		lineageTag: 32efc181-9abb-497d-b19a-ba7e986fe3dc
+		sourceColumn: days_to_due
+
+	column is_overdue
+		dataType: boolean
+		lineageTag: 97e60c82-e5e9-4367-b731-331598df3582
+		sourceColumn: is_overdue
+
+	column created_date_key
+		dataType: dateTime
+		lineageTag: bdcee833-4db6-4eab-9477-1ebf3831cc83
+		sourceColumn: created_date_key
+
+	column created_at
+		dataType: dateTime
+		lineageTag: c40ad2b7-163a-4d5a-8e83-2bd9377d7eb0
+		sourceColumn: created_at
+
+	partition fact_obligations = entity
+		mode: directLake
+		source
+			entityName: fact_obligations
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

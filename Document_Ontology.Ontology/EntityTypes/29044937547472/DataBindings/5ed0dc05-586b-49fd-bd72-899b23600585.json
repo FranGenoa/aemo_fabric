@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "5ed0dc05-586b-49fd-bd72-899b23600585",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "clause_key",
+        "targetPropertyId": "5808141342022600459"
+      },
+      {
+        "sourceColumnName": "contract_id",
+        "targetPropertyId": "5808141322131039773"
+      },
+      {
+        "sourceColumnName": "clause_type",
+        "targetPropertyId": "5808141302448315987"
+      },
+      {
+        "sourceColumnName": "clause_category",
+        "targetPropertyId": "5808141280215866250"
+      },
+      {
+        "sourceColumnName": "section_ref",
+        "targetPropertyId": "5808141252556757919"
+      },
+      {
+        "sourceColumnName": "page_number",
+        "targetPropertyId": "5808141230421099815"
+      },
+      {
+        "sourceColumnName": "confidence",
+        "targetPropertyId": "5808141212564918111"
+      },
+      {
+        "sourceColumnName": "clause_length_chars",
+        "targetPropertyId": "5808141185827464928"
+      },
+      {
+        "sourceColumnName": "created_at",
+        "targetPropertyId": "5808141157754233467"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "78e7f171-c569-429c-b144-f15e07bae531",
+      "itemId": "52494db2-443c-46d6-9026-1f4bb961cdbd",
+      "sourceTableName": "dim_clause",
+      "sourceSchema": "gold"
+    }
+  }
+}

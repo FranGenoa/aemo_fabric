@@ -1,0 +1,62 @@
+/// Clause dimension
+table dim_clause
+	lineageTag: 8206c964-4d53-4e76-9170-4d19fc4be396
+
+	measure 'Clause Count' = DISTINCTCOUNT(dim_clause[clause_key])
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: c261dfc4-32a6-447e-bcd9-43d16ffe0e9c
+
+	column clause_key
+		dataType: string
+		isNullable: false
+		lineageTag: aea66285-fe98-4684-9434-0ab4ad8cac02
+		sourceColumn: clause_key
+
+	column contract_id
+		dataType: string
+		lineageTag: dab4529c-6dfb-47f8-a0fd-a641d156ad41
+		sourceColumn: contract_id
+
+	column clause_type
+		dataType: string
+		lineageTag: 0c7c49f7-7e3d-4eb1-ac61-d289aefc7f78
+		sourceColumn: clause_type
+
+	column clause_category
+		dataType: string
+		lineageTag: 10056bfc-3f40-4c89-ba4a-9655b6500308
+		sourceColumn: clause_category
+
+	column section_ref
+		dataType: string
+		lineageTag: 67ba8b44-c017-4602-bd5b-c1662d0ed25f
+		sourceColumn: section_ref
+
+	column page_number
+		dataType: int64
+		lineageTag: b1d4966b-91be-4b70-81fd-8f495a205490
+		sourceColumn: page_number
+
+	column confidence
+		dataType: double
+		lineageTag: 5b0ebc41-de0e-4b89-b3e0-049aa9ca911f
+		sourceColumn: confidence
+
+	column clause_length_chars
+		dataType: int64
+		lineageTag: bf528eb4-4162-4b68-b817-226af48d9c8b
+		sourceColumn: clause_length_chars
+
+	column created_at
+		dataType: dateTime
+		lineageTag: b14d4b2e-2f71-4c4d-a16d-6a2e3edc1492
+		sourceColumn: created_at
+
+	partition dim_clause = entity
+		mode: directLake
+		source
+			entityName: dim_clause
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

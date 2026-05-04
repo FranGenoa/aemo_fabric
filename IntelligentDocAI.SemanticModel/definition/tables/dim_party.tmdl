@@ -1,0 +1,52 @@
+/// Party dimension
+table dim_party
+	lineageTag: d6c0e508-1766-44fd-ba7f-17cf2734130b
+
+	measure 'Party Count' = DISTINCTCOUNT(dim_party[party_key])
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 56f9a7b3-952a-4cc3-9546-687540aa5b26
+
+	column party_key
+		dataType: string
+		isNullable: false
+		lineageTag: db42324b-32b4-4caa-9010-59ca27a37d4e
+		sourceColumn: party_key
+
+	column name
+		dataType: string
+		lineageTag: 40ce522e-4c67-4b7e-b855-6be9b74580d4
+		sourceColumn: name
+
+	column party_type
+		dataType: string
+		lineageTag: 8c686eeb-92ba-4472-bfd8-a4e4ecaaab3a
+		sourceColumn: party_type
+
+	column jurisdiction
+		dataType: string
+		lineageTag: 45449e73-0853-4238-80a6-7e16b1cedd5b
+		sourceColumn: jurisdiction
+
+	column industry
+		dataType: string
+		lineageTag: f72e2487-f3bb-4161-a48f-5a2baba29e55
+		sourceColumn: industry
+
+	column abn_acn
+		dataType: string
+		lineageTag: 4a916128-8966-482a-9afc-32488c460de7
+		sourceColumn: abn_acn
+
+	column created_at
+		dataType: dateTime
+		lineageTag: e3adcc68-5a80-461e-a285-4027a4d56e99
+		sourceColumn: created_at
+
+	partition dim_party = entity
+		mode: directLake
+		source
+			entityName: dim_party
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+

@@ -1,0 +1,64 @@
+/// Calendar dimension
+table dim_date
+	lineageTag: 4c4abb4c-e448-4b20-a55a-c11b50a521bb
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isUnique
+		isNullable: false
+		lineageTag: a4db356e-58bd-48b3-9889-c64301e3c07b
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		lineageTag: d4e457a0-833c-4835-8aa7-c7293882cba2
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: 3d3f5191-9495-4326-91a6-ca1639d2abf4
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		lineageTag: 97a2d943-f0c2-46fd-8d91-53ae8786af0c
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: 03116a56-923c-472b-81e5-70379d381f3b
+		sourceColumn: month_name
+
+	column day
+		dataType: int64
+		lineageTag: 0b3abf49-859d-49fd-b3c9-4921a54cf546
+		sourceColumn: day
+
+	column day_of_week
+		dataType: int64
+		lineageTag: edb54ed5-536f-4219-85af-6bb845b8ad7f
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		lineageTag: f6c8512c-648e-46b6-9541-a07de3704aad
+		sourceColumn: day_name
+
+	column iso_week
+		dataType: int64
+		lineageTag: 122b688e-46d3-49e0-82da-df556aae007c
+		sourceColumn: iso_week
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: cf5baa2b-b633-449e-93b9-46ec319b113d
+		sourceColumn: is_weekend
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: Doc_Intelligence_App_LH
+
